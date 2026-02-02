@@ -1,40 +1,120 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# 🚀 RIS Gran Chimú - Backend API
 
-## Getting Started
+![Node.js](https://img.shields.io/badge/Node.js-v18+-green)
+![Next.js](https://img.shields.io/badge/Next.js-16.1.6-black)
+![MySQL](https://img.shields.io/badge/MySQL-Database-blue)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)
+![Swagger](https://img.shields.io/badge/Swagger-Docs-green)
+![Vercel](https://img.shields.io/badge/Vercel-Deployed-black)
 
-First, run the development server:
+API REST robusta desarrollada con **Next.js 16 (API Routes)** para la Red Integrada de Salud Gran Chimú. Este backend centraliza la gestión de noticias, establecimientos, servicios médicos, estrategias de salud y normativas institucionales.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+🔗 **Proyecto Frontend:** [ris-gran-chimu-frontend](../ris-gran-chimu-frontend) (React Native + Expo)
+
+## 📑 Tabla de Contenidos
+
+- [ Características principales](#-características-principales)
+- [🛠 Arquitectura y Tecnologías](#-arquitectura-y-tecnologías)
+- [📦 Estructura del Proyecto](#-estructura-del-proyecto)
+- [🔧 Configuración Local](#-configuración-local)
+- [🌐 Endpoints del Sistema](#-endpoints-del-sistema)
+- [📘 Documentación de la API (Swagger)](#-documentación-de-la-api-swagger)
+- [🗂 Esquema de Base de Datos](#-esquema-de-base-de-datos)
+- [🚀 Despliegue (Vercel)](#-despliegue-vercel)
+
+## 📋 Características principales
+
+- ✅ **Seguridad:** Autenticación basada en JWT (JSON Web Tokens) con expiración configurable.
+- ✅ **Control de Acceso:** Sistema de roles (`admin`, `editor`, `public`) con middlewares de permisos.
+- ✅ **Gestión de Contenidos:** CRUD completo para Noticias, Normas, Establecimientos, Servicios y Estrategias.
+- ✅ **Auditoría Integrada:** Seguimiento automático de quién creó y actualizó cada registro.
+- ✅ **Documentación Viva:** OpenAPI 3.0 integrado con Swagger UI para pruebas en tiempo real.
+- ✅ **CORS:** Configuración optimizada para consumo desde aplicaciones móviles y web externas.
+
+## 🛠 Arquitectura y Tecnologías
+
+- **Framework:** Next.js 16 (Turbopack optimizado)
+- **Base de Datos:** MySQL (Hosting en Railway/Vercel)
+- **Seguridad:** `bcryptjs` para hashing de contraseñas y `jsonwebtoken` para sesiones.
+- **Documentación:** `swagger-jsdoc` y `swagger-ui-react`.
+- **Hosting:** Optimizado para **Vercel** con Serverless Functions.
+
+## 📦 Estructura del proyecto
+
+```text
+├── pages/api/
+│   ├── auth/              # Login y verificación de clave
+│   ├── public/            # API pública (Noticias, Normas, etc.)
+│   ├── establecimientos/  # CRUD de locales de salud
+│   ├── estrategias/       # Gestión de planes de salud
+│   ├── normas/            # Repositorio documental
+│   ├── noticias/          # Publicaciones institucionales
+│   ├── servicios/         # Catálogo de servicios médicos
+│   ├── users/             # Gestión de cuentas administrativas
+│   └── api-docs.json.ts   # Especificación OpenAPI
+├── lib/
+│   ├── middleware/        # Middlewares de Auth, Roles y Permisos
+│   ├── db.ts              # Conexión pool de MySQL (mysql2)
+│   └── jwt.ts             # Lógica de firmado y verificación JWT
+├── models/                # Lógica de abstracción de datos
+├── scripts/               # Utilidades (Sembrado de admin inicial)
+├── swaggerDocs.ts         # Definición Swagger/OpenAPI 3.0
+├── next.config.ts         # Configuración del servidor Next.js
+└── package.json           # Dependencias y scripts del proyecto
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🔧 Configuración Local
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+1. **Clonar e Instalar:**
+   ```bash
+   npm install
+   ```
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+2. **Variables de Entorno (`.env.local`):**
+   ```env
+   DB_HOST=tu_host_mysql
+   DB_USER=tu_usuario
+   DB_PASSWORD=tu_password
+   DB_NAME=risgch_normas
+   DB_PORT=XXXX
+   JWT_SECRET=tu_clave_secreta
+   JWT_EXPIRES_IN=24h
+   ```
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+3. **Ejecutar:**
+   ```bash
+   npm run dev
+   ```
+   Acceso local: `http://localhost:3000`
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🌐 Endpoints del Sistema
 
-## Learn More
+| Categoría | Método | Path | Descripción |
+| :--- | :--- | :--- | :--- |
+| **Auth** | POST | `/api/auth/login` | Inicio de sesión y obtención de token |
+| **Público** | GET | `/api/public/noticias` | Listado de noticias (público) |
+| **Público** | GET | `/api/public/normas` | Listado de normativas (público) |
+| **Admin** | POST | `/api/noticias` | Crear noticia (Requiere rol editor/admin) |
+| **Admin** | GET | `/api/users` | Gestión de usuarios (Solo admin) |
 
-To learn more about Next.js, take a look at the following resources:
+## 📘 Documentación de la API (Swagger)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+La documentación interactiva completa está disponible en:
+👉 **[https://ris-gran-chimu-backend.vercel.app/apidocs](https://ris-gran-chimu-backend.vercel.app/apidocs)** (Producción)
+👉 `http://localhost:3000/apidocs` (Local)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## � Esquema de Base de Datos
 
-## Deploy on Vercel
+El sistema utiliza un esquema relacional optimizado para auditoría:
+- **`usuarios`**: Gestión de personal con roles específicos.
+- **`noticias`**: Contenido dinámico con soporte de imágenes y links externos.
+- **`normas`**: Repositorio documental legislativo/institucional.
+- **`establecimientos` / `servicios` / `estrategias`**: Catálogo de atención de salud.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## � Despliegue (Vercel)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+El proyecto está configurado para despliegue automático en Vercel. 
+**Nota:** Asegúrate de configurar las variables de entorno en el panel de Vercel (Settings -> Environment Variables) antes del primer push.
+
+---
+© 2026 Red Integrada de Salud Gran Chimú. Todos los derechos reservados.
